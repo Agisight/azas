@@ -28,102 +28,155 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-BQtdev7G.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CuhI5G9K.css">
+    <script type="module" crossorigin src="./assets/index-Cm3lbfQ1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-4tsJJs7t.css">
   </head>
   <body>
     <canvas id="view" data-label="page.view" aria-label="Озеро Азас, вид глазами игрока"></canvas>
     <div id="glass" hidden></div>
 
-    <header>
-      <h1 data-text="page.title">Азас хөл</h1>
-      <p data-text="page.intro">Рельеф настоящий, а лес, глубины и места пока условные.</p>
-    </header>
-
-    <button id="mapped" type="button" data-text="map.open">Карта</button>
-    <div id="map">
-      <canvas id="chart" data-label="map.chart" aria-label="Карта озера с местами старта"></canvas>
-      <i id="me"></i>
-    </div>
-
-    <div id="purse">
-      <div id="coins">
-        <b id="money" aria-live="polite"></b>
-        <button id="book" type="button"></button>
-        <button id="hour" type="button" data-hint="hours.hint" title="Время и погода (T)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <g class="morning">
-              <path class="sun" d="M7.4 15a4.6 4.6 0 0 1 9.2 0z" />
-              <path d="M2.5 15h19M6 19.5h12M12 4.6v2.2M4.9 7.9l1.5 1.5M19.1 7.9l-1.5 1.5" />
-            </g>
-            <g class="day">
-              <circle class="sun" cx="12" cy="12" r="4.2" />
-              <path
-                d="M12 2.8V5M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"
-              />
-            </g>
-            <g class="evening">
-              <path class="sun" d="M7.4 13.5a4.6 4.6 0 0 1 9.2 0z" />
-              <path d="M2.5 13.5h19M7.5 17.2h9M10 20.9h4" />
-            </g>
-            <g class="rain">
-              <path d="M7 14.2a3.9 3.9 0 0 1 .3-7.8 5.2 5.2 0 0 1 10 1.3 3.3 3.3 0 0 1-.5 6.5z" />
-              <path d="M8.6 17.8l-1 3M12.6 17.8l-1 3M16.6 17.8l-1 3" />
-            </g>
-          </svg>
-        </button>
-        <button
-          id="sound"
-          type="button"
-          data-label="page.sound"
-          aria-label="Звук"
-          data-hint="page.soundHint"
-          title="Звук (M)"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="horn" d="M3 9.2v5.6h3.6L12 19.4V4.6L6.6 9.2z" />
-            <path class="waves" d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8M17.9 5.8a8.8 8.8 0 0 1 0 12.4" />
-            <path class="cross" d="M15.8 9.3l5.4 5.4M21.2 9.3l-5.4 5.4" />
-          </svg>
-        </button>
-      </div>
-      <p id="status" hidden><span></span></p>
-    </div>
-
-    <div id="stick" aria-hidden="true"><i id="knob"></i></div>
-
-    <footer>
+    <!-- during play there is only what is needed at the moment, see ui/hud.js -->
+    <div id="top">
       <section id="card" aria-live="polite">
-        <h2 id="name"></h2>
-        <p id="story"></p>
-      </section>
-      <!-- the first child of each button is its text, see ui/hud.js -->
-      <div id="acts">
-        <button id="pick" type="button" hidden><span></span><kbd>Q</kbd></button>
-        <button id="photo" type="button" hidden><span></span><kbd>R</kbd></button>
-        <button id="main" type="button" hidden><span></span><kbd>F</kbd></button>
-      </div>
-      <div id="row">
-        <nav id="places" data-label="map.places" aria-label="Места старта"></nav>
-        <div id="moves">
-          <button id="swim" type="button" data-text="swimming.jumpIn">Искупаться</button>
-          <button id="swap" type="button"></button>
+        <div>
+          <h2 id="name"></h2>
+          <p id="story"></p>
         </div>
-      </div>
-      <div id="about">
-        <span id="fps"></span>
-        <span id="hint" data-text="page.keys">
-          Движение: W A S D или стрелки. Обзор: мышь с зажатой кнопкой. E: лодка или берег. C: в воду. F:
-          удочка и всё остальное. T: время и погода. M: звук.
-        </span>
-        <button class="language" type="button"></button>
-      </div>
-    </footer>
+      </section>
+      <b id="money" aria-live="polite" hidden></b>
+      <p id="status" hidden></p>
+    </div>
+    <button
+      id="stop"
+      type="button"
+      data-label="pause.open"
+      aria-label="Пауза"
+      data-hint="pause.hint"
+      title="Пауза (Esc)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" /></svg>
+    </button>
+    <div id="stick" aria-hidden="true"><i id="knob"></i></div>
+    <!-- the first child of each button is its text -->
+    <div id="acts">
+      <button id="pick" type="button" hidden><span></span><kbd>Q</kbd></button>
+      <button id="photo" type="button" hidden><span></span><kbd>R</kbd></button>
+      <button id="swap" type="button" hidden><span></span><kbd>E</kbd></button>
+      <button id="swim" type="button" hidden><span></span><kbd>C</kbd></button>
+      <button id="main" type="button" hidden><span></span><kbd>F</kbd></button>
+    </div>
 
     <div id="fight" hidden>
       <p id="tug" aria-live="polite"></p>
       <div id="band"><i id="pin"></i></div>
     </div>
+
+    <!-- the pause, which is also the page before the first step, see ui/pause.js -->
+    <section id="pause" role="dialog" aria-modal="true" aria-labelledby="title" hidden>
+      <div id="sheet">
+        <header>
+          <h1 id="title" data-text="page.title">Азас хөл</h1>
+          <p id="wallet"></p>
+        </header>
+        <div id="atlas">
+          <div id="map" role="group" data-label="map.places" aria-label="Места старта">
+            <canvas id="chart" data-label="map.chart" aria-label="Карта озера с местами старта"></canvas>
+            <i id="me"></i>
+          </div>
+          <div id="tale" aria-live="polite">
+            <h2 id="chosen"></h2>
+            <p id="about"></p>
+            <button id="go" type="button" data-text="pause.go">Отправиться сюда</button>
+          </div>
+        </div>
+        <div id="onward">
+          <button id="resume" type="button"><span></span><kbd>Esc</kbd></button>
+        </div>
+        <div id="menu">
+          <button id="book" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 6.6C9.8 5 7 4.5 3.4 4.8v13.3c3.6-.3 6.4.3 8.6 1.8 2.2-1.5 5-2.1 8.6-1.8V4.8C17 4.5 14.2 5 12 6.6zM12 6.6v13.3"
+              />
+            </svg>
+            <span></span><kbd>B</kbd>
+          </button>
+          <button id="hour" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g class="morning">
+                <path class="sun" d="M7.4 15a4.6 4.6 0 0 1 9.2 0z" />
+                <path d="M2.5 15h19M6 19.5h12M12 4.6v2.2M4.9 7.9l1.5 1.5M19.1 7.9l-1.5 1.5" />
+              </g>
+              <g class="day">
+                <circle class="sun" cx="12" cy="12" r="4.2" />
+                <path
+                  d="M12 2.8V5M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"
+                />
+              </g>
+              <g class="evening">
+                <path class="sun" d="M7.4 13.5a4.6 4.6 0 0 1 9.2 0z" />
+                <path d="M2.5 13.5h19M7.5 17.2h9M10 20.9h4" />
+              </g>
+              <g class="rain">
+                <path d="M7 14.2a3.9 3.9 0 0 1 .3-7.8 5.2 5.2 0 0 1 10 1.3 3.3 3.3 0 0 1-.5 6.5z" />
+                <path d="M8.6 17.8l-1 3M12.6 17.8l-1 3M16.6 17.8l-1 3" />
+              </g>
+            </svg>
+            <span data-text="hours.title">Время и погода</span><kbd>T</kbd>
+          </button>
+          <button id="sound" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="horn" d="M3 9.2v5.6h3.6L12 19.4V4.6L6.6 9.2z" />
+              <path class="waves" d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8M17.9 5.8a8.8 8.8 0 0 1 0 12.4" />
+              <path class="cross" d="M15.8 9.3l5.4 5.4M21.2 9.3l-5.4 5.4" />
+            </svg>
+            <span data-text="page.sound">Звук</span><kbd>M</kbd>
+          </button>
+          <button class="language" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.6" />
+              <path
+                d="M3.4 12h17.2M12 3.4c2.5 2.5 3.7 5.3 3.7 8.6s-1.2 6.1-3.7 8.6c-2.5-2.5-3.7-5.3-3.7-8.6s1.2-6.1 3.7-8.6z"
+              />
+            </svg>
+            <span></span>
+          </button>
+        </div>
+        <section id="help">
+          <h2 data-text="controls.title">Управление</h2>
+          <dl class="keyboard">
+            <dt><kbd>W</kbd><kbd>S</kbd></dt>
+            <dd data-text="controls.go">Идти, грести и плыть. Держите, и шаг перейдёт в бег</dd>
+            <dt><kbd>A</kbd><kbd>D</kbd></dt>
+            <dd data-text="controls.turn">Поворачивать</dd>
+            <dt data-text="controls.mouse">Мышь</dt>
+            <dd data-text="controls.look">
+              С зажатой кнопкой смотреть вокруг. На трекпаде хватит двух пальцев
+            </dd>
+            <dt><kbd>Shift</kbd></dt>
+            <dd data-text="controls.run">Бежать сразу</dd>
+            <dt><kbd>F</kbd></dt>
+            <dd data-text="controls.act">Удочка, костёр, бинокль: всё, что написано на большой кнопке</dd>
+            <dt><kbd>E</kbd><kbd>C</kbd><kbd>R</kbd></dt>
+            <dd data-text="controls.others">Лодка или берег, купание, фото</dd>
+          </dl>
+          <dl class="fingers">
+            <dt data-text="controls.stick">Круг слева</dt>
+            <dd data-text="controls.stickDoes">
+              Идти, грести и поворачивать. До упора вперёд, и шаг перейдёт в бег
+            </dd>
+            <dt data-text="controls.finger">Палец</dt>
+            <dd data-text="controls.fingerDoes">Ведите по экрану, чтобы смотреть вокруг</dd>
+            <dt data-text="controls.buttons">Кнопки</dt>
+            <dd data-text="controls.buttonsDo">Появляются справа, когда есть что делать</dd>
+          </dl>
+        </section>
+        <footer>
+          <p data-text="page.intro">Рельеф настоящий, а лес, глубины и места пока условные.</p>
+          <span id="fps"></span>
+        </footer>
+      </div>
+    </section>
 
     <div id="say" role="status"></div>
     <div id="fade"></div>
@@ -142,7 +195,7 @@
       <strong data-text="page.title">Азас хөл</strong>
       <span id="stage" data-text="loading.files">Загружаем рельеф и небо</span>
       <div><i id="bar"></i></div>
-      <button class="language" type="button"></button>
+      <button class="language" type="button"><span></span></button>
     </div>
 
   </body>
