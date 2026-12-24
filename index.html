@@ -28,8 +28,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-Cm3lbfQ1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-4tsJJs7t.css">
+    <script type="module" crossorigin src="./assets/index-C_OKxSNk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSKYJJ_v.css">
   </head>
   <body>
     <canvas id="view" data-label="page.view" aria-label="Озеро Азас, вид глазами игрока"></canvas>
@@ -46,6 +46,9 @@
       <b id="money" aria-live="polite" hidden></b>
       <p id="status" hidden></p>
     </div>
+    <button id="minimap" type="button" data-label="map.toLarge" aria-label="Мини-карта, открыть большую">
+      <canvas></canvas>
+    </button>
     <button
       id="stop"
       type="button"
@@ -59,12 +62,40 @@
     <div id="stick" aria-hidden="true"><i id="knob"></i></div>
     <!-- the first child of each button is its text -->
     <div id="acts">
-      <button id="pick" type="button" hidden><span></span><kbd>Q</kbd></button>
+      <button id="pick" type="button" hidden><span></span><kbd>V</kbd></button>
       <button id="photo" type="button" hidden><span></span><kbd>R</kbd></button>
-      <button id="swap" type="button" hidden><span></span><kbd>E</kbd></button>
+      <button id="swap" type="button" hidden><span></span><kbd>G</kbd></button>
       <button id="swim" type="button" hidden><span></span><kbd>C</kbd></button>
       <button id="main" type="button" hidden><span></span><kbd>F</kbd></button>
+      <!-- for fingers, see ui/move-buttons.js -->
+      <div id="moves" hidden>
+        <div id="postures" hidden></div>
+        <button
+          id="posture"
+          type="button"
+          data-label="moves.posture"
+          aria-label="Присесть, сесть или лечь"
+          aria-expanded="false"
+          aria-controls="postures"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="full" cx="9.2" cy="5" r="2.3" />
+            <path d="M9.2 9.4v5.8h5.6l1.8 5M9.2 11.4h4.6M5.4 20.2h6.2" />
+          </svg>
+        </button>
+        <button id="hurry" type="button" data-label="moves.hurry" aria-label="Ускориться">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="full" d="M13.4 3 5.6 13.6h5.2L9.8 21l8-10.8h-5.3z" />
+          </svg>
+        </button>
+        <button id="leap" type="button" data-label="moves.leap" aria-label="Прыгнуть">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16.4V4.6M7 9.2l5-4.9 5 4.9M6.4 20.2h11.2" />
+          </svg>
+        </button>
+      </div>
     </div>
+    <div id="breath"><i></i></div>
 
     <div id="fight" hidden>
       <p id="tug" aria-live="polite"></p>
@@ -76,6 +107,7 @@
       <div id="sheet">
         <header>
           <h1 id="title" data-text="page.title">Азас хөл</h1>
+          <button class="language" type="button"><span></span></button>
           <p id="wallet"></p>
         </header>
         <div id="atlas">
@@ -132,14 +164,13 @@
             </svg>
             <span data-text="page.sound">Звук</span><kbd>M</kbd>
           </button>
-          <button class="language" type="button">
+          <button id="mini" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="8.6" />
-              <path
-                d="M3.4 12h17.2M12 3.4c2.5 2.5 3.7 5.3 3.7 8.6s-1.2 6.1-3.7 8.6c-2.5-2.5-3.7-5.3-3.7-8.6s1.2-6.1 3.7-8.6z"
-              />
+              <path class="full" d="M12 6.8l3.9 9.4-3.9-2.3-3.9 2.3z" />
+              <path class="cross" d="M4.4 19.6 19.6 4.4" />
             </svg>
-            <span></span>
+            <span data-text="map.mini">Мини-карта</span><kbd>N</kbd>
           </button>
         </div>
         <section id="help">
@@ -149,15 +180,21 @@
             <dd data-text="controls.go">Идти, грести и плыть. Держите, и шаг перейдёт в бег</dd>
             <dt><kbd>A</kbd><kbd>D</kbd></dt>
             <dd data-text="controls.turn">Поворачивать</dd>
+            <dt><kbd>Q</kbd><kbd>E</kbd></dt>
+            <dd data-text="controls.aside">Шаг в сторону</dd>
+            <dt><kbd>Shift</kbd></dt>
+            <dd data-text="controls.hurry">Ускориться на 8 секунд. Потом надо отдышаться</dd>
+            <dt><kbd data-text="controls.space">Пробел</kbd></dt>
+            <dd data-text="moves.leap">Прыгнуть</dd>
+            <dt><kbd>C</kbd><kbd>X</kbd><kbd>Z</kbd></dt>
+            <dd data-text="controls.postures">Красться, сесть, лечь и смотреть на небо</dd>
             <dt data-text="controls.mouse">Мышь</dt>
             <dd data-text="controls.look">
               С зажатой кнопкой смотреть вокруг. На трекпаде хватит двух пальцев
             </dd>
-            <dt><kbd>Shift</kbd></dt>
-            <dd data-text="controls.run">Бежать сразу</dd>
             <dt><kbd>F</kbd></dt>
-            <dd data-text="controls.act">Удочка, костёр, бинокль: всё, что написано на большой кнопке</dd>
-            <dt><kbd>E</kbd><kbd>C</kbd><kbd>R</kbd></dt>
+            <dd data-text="controls.act">Большая кнопка: удочка, костёр, бинокль</dd>
+            <dt><kbd>G</kbd><kbd>C</kbd><kbd>R</kbd></dt>
             <dd data-text="controls.others">Лодка или берег, купание, фото</dd>
           </dl>
           <dl class="fingers">
@@ -167,6 +204,10 @@
             </dd>
             <dt data-text="controls.finger">Палец</dt>
             <dd data-text="controls.fingerDoes">Ведите по экрану, чтобы смотреть вокруг</dd>
+            <dt data-text="controls.round">Круглые кнопки</dt>
+            <dd data-text="controls.roundDo">
+              Прыгнуть, ускориться, присесть, сесть, лечь и смотреть на небо
+            </dd>
             <dt data-text="controls.buttons">Кнопки</dt>
             <dd data-text="controls.buttonsDo">Появляются справа, когда есть что делать</dd>
           </dl>
