@@ -1,0 +1,35 @@
+# Азас хөл
+
+Игра-прогулка по озеру Азас в Туве. Открывается в браузере, на компьютере и на телефоне, на русском и на тувинском.
+
+**[Играть](https://agisight.github.io/azas/)**
+
+[![Лодка среди белых кувшинок на озере Азас](preview.jpg)](https://agisight.github.io/azas/)
+
+Можно начать сразу с любого места:
+
+- [Два острова](https://agisight.github.io/azas/#ostrova): рыбалка, над водой кружит орлан
+- [Залив кувшинок](https://agisight.github.io/azas/#kuvshinki): купание, рыбы под листьями и стрекозы
+- [Бобровая заводь](https://agisight.github.io/azas/#zavod): тувинский бобр за работой
+- [Смотровая гора](https://agisight.github.io/azas/#gora): тропа, бинокль, скопа на гнезде, лебеди и маралы
+- [Стойбище](https://agisight.github.io/azas/#stoibishche): чай у костра, рассказы и олени
+
+В этом репозитории лежит готовая сборка игры, её исходный код хранится отдельно.
+
+## Что настоящее, а что условное
+
+Рельеф, берега и острова озера настоящие, как и животные и растения, которые здесь живут. Глубины, граница заповедника на воде, места старта, лес и цены условные, фонд «Помоги озеру» придуман. Штрафы взяты по нижней границе настоящих, а арест за второй штраф есть только в игре.
+
+## Авторы и лицензии
+
+- **Рельеф:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Организации, которые по закону или по поручению отвечают за программу Copernicus, не несут ответственности за использование Copernicus WorldDEM-30.
+- **Небо, облака и правила рыбалки:** движок [Tidewater](https://github.com/dgreenheck/tidewater), лицензия MIT.
+- **Графика:** [three.js](https://threejs.org), лицензия MIT.
+- **Шрифты:** Alegreya и Alegreya Sans, Juan Pablo del Peral, [Huerta Tipográfica](https://github.com/huertatipografica), лицензия [OFL 1.1](fonts/OFL.txt).
+- **Кора деревьев:** [ambientCG](https://ambientcg.com), общественное достояние.
+- **Звуки** обрезаны, очищены от шума и выровнены по громкости. Часть записей требует назвать автора:
+  - плеск у берега: [georgescastagne](https://archive.org/details/aporee_65087_75179), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/);
+  - по лицензии [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): северные олени, [YleArkisto](https://freesound.org/people/YleArkisto/sounds/250311/); бобр грызёт дерево, [Mobius_Play109](https://freesound.org/people/Mobius_Play109/sounds/685527/); скопа, [Richard Littauer](https://www.inaturalist.org/observations/222461501); кулик перевозчик, [Christoph Moning](https://www.inaturalist.org/observations/84398679); кукушка, [Ollie Davis](https://www.inaturalist.org/observations/216854214); чечевица, [Слава](https://www.inaturalist.org/observations/221109771); пухляк, [Matt Pilkington](https://www.inaturalist.org/observations/70668210).
+  - остальные записи авторы отдали в общественное достояние.
+
+Полные тексты лицензий лежат в [licenses.txt](licenses.txt), все записи с авторами и ссылками в [sounds/authors.txt](sounds/authors.txt).

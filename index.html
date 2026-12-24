@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Азас хөл</title>
+    <!-- The first one is for the search on claude.ai, where a new version is looked at before everyone gets it. -->
+    <meta
+      name="claude:search"
+      content="Игра-прогулка по озеру Азас в Туве. Трёхмерная сцена на весь экран: настоящий рельеф озера, вода с отражениями, тайга, лодка. Пять мест старта, у каждого своё занятие: рыбалка у островов, купание среди кувшинок, встреча с тувинским бобром, бинокль на Смотровой горе, чай у костра и олени на стойбище. Редких животных снимают на фото для книги озера, за вред природе штрафуют."
+    />
+    <meta
+      name="description"
+      content="Игра-прогулка по озеру Азас в Туве. Трёхмерная сцена на весь экран: настоящий рельеф озера, вода с отражениями, тайга, лодка. Пять мест старта, у каждого своё занятие: рыбалка у островов, купание среди кувшинок, встреча с тувинским бобром, бинокль на Смотровой горе, чай у костра и олени на стойбище. Редких животных снимают на фото для книги озера, за вред природе штрафуют."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- What posts and messengers show beside the link. vite.config.js puts the address of the site in. -->
+    <link rel="canonical" href="https://agisight.github.io/azas/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://agisight.github.io/azas/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Азас хөл" />
+    <meta
+      property="og:description"
+      content="Игра-прогулка по озеру Азас в Туве: лодка и рыбалка, кувшинки, тувинский бобр, бинокль на горе и чай у костра. Открывается в браузере, на компьютере и на телефоне."
+    />
+    <meta property="og:image" content="https://agisight.github.io/azas/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-BQtdev7G.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CuhI5G9K.css">
+  </head>
+  <body>
+    <canvas id="view" data-label="page.view" aria-label="Озеро Азас, вид глазами игрока"></canvas>
+    <div id="glass" hidden></div>
+
+    <header>
+      <h1 data-text="page.title">Азас хөл</h1>
+      <p data-text="page.intro">Рельеф настоящий, а лес, глубины и места пока условные.</p>
+    </header>
+
+    <button id="mapped" type="button" data-text="map.open">Карта</button>
+    <div id="map">
+      <canvas id="chart" data-label="map.chart" aria-label="Карта озера с местами старта"></canvas>
+      <i id="me"></i>
+    </div>
+
+    <div id="purse">
+      <div id="coins">
+        <b id="money" aria-live="polite"></b>
+        <button id="book" type="button"></button>
+        <button id="hour" type="button" data-hint="hours.hint" title="Время и погода (T)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g class="morning">
+              <path class="sun" d="M7.4 15a4.6 4.6 0 0 1 9.2 0z" />
+              <path d="M2.5 15h19M6 19.5h12M12 4.6v2.2M4.9 7.9l1.5 1.5M19.1 7.9l-1.5 1.5" />
+            </g>
+            <g class="day">
+              <circle class="sun" cx="12" cy="12" r="4.2" />
+              <path
+                d="M12 2.8V5M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"
+              />
+            </g>
+            <g class="evening">
+              <path class="sun" d="M7.4 13.5a4.6 4.6 0 0 1 9.2 0z" />
+              <path d="M2.5 13.5h19M7.5 17.2h9M10 20.9h4" />
+            </g>
+            <g class="rain">
+              <path d="M7 14.2a3.9 3.9 0 0 1 .3-7.8 5.2 5.2 0 0 1 10 1.3 3.3 3.3 0 0 1-.5 6.5z" />
+              <path d="M8.6 17.8l-1 3M12.6 17.8l-1 3M16.6 17.8l-1 3" />
+            </g>
+          </svg>
+        </button>
+        <button
+          id="sound"
+          type="button"
+          data-label="page.sound"
+          aria-label="Звук"
+          data-hint="page.soundHint"
+          title="Звук (M)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="horn" d="M3 9.2v5.6h3.6L12 19.4V4.6L6.6 9.2z" />
+            <path class="waves" d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8M17.9 5.8a8.8 8.8 0 0 1 0 12.4" />
+            <path class="cross" d="M15.8 9.3l5.4 5.4M21.2 9.3l-5.4 5.4" />
+          </svg>
+        </button>
+      </div>
+      <p id="status" hidden><span></span></p>
+    </div>
+
+    <div id="stick" aria-hidden="true"><i id="knob"></i></div>
+
+    <footer>
+      <section id="card" aria-live="polite">
+        <h2 id="name"></h2>
+        <p id="story"></p>
+      </section>
+      <!-- the first child of each button is its text, see ui/hud.js -->
+      <div id="acts">
+        <button id="pick" type="button" hidden><span></span><kbd>Q</kbd></button>
+        <button id="photo" type="button" hidden><span></span><kbd>R</kbd></button>
+        <button id="main" type="button" hidden><span></span><kbd>F</kbd></button>
+      </div>
+      <div id="row">
+        <nav id="places" data-label="map.places" aria-label="Места старта"></nav>
+        <div id="moves">
+          <button id="swim" type="button" data-text="swimming.jumpIn">Искупаться</button>
+          <button id="swap" type="button"></button>
+        </div>
+      </div>
+      <div id="about">
+        <span id="fps"></span>
+        <span id="hint" data-text="page.keys">
+          Движение: W A S D или стрелки. Обзор: мышь с зажатой кнопкой. E: лодка или берег. C: в воду. F:
+          удочка и всё остальное. T: время и погода. M: звук.
+        </span>
+        <button class="language" type="button"></button>
+      </div>
+    </footer>
+
+    <div id="fight" hidden>
+      <p id="tug" aria-live="polite"></p>
+      <div id="band"><i id="pin"></i></div>
+    </div>
+
+    <div id="say" role="status"></div>
+    <div id="fade"></div>
+    <div id="flash"></div>
+    <section id="note" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden></section>
+
+    <section id="wasted" role="alertdialog" aria-labelledby="crime" hidden>
+      <strong data-text="law.wasted">ПОТРАЧЕНО</strong>
+      <p id="crime"></p>
+      <p id="moral"></p>
+      <p id="law"></p>
+      <button id="again" type="button"></button>
+    </section>
+
+    <div id="load">
+      <strong data-text="page.title">Азас хөл</strong>
+      <span id="stage" data-text="loading.files">Загружаем рельеф и небо</span>
+      <div><i id="bar"></i></div>
+      <button class="language" type="button"></button>
+    </div>
+
+  </body>
+</html>

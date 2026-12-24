@@ -1,0 +1,90 @@
+Third-party material in this game. This file goes out with every build.
+
+================================================================================
+Relief of the lake and of the mountains: data/lake.png, data/far.png, data/shade.png
+================================================================================
+
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018
+provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability
+for any use of the Copernicus WorldDEM-30.
+
+Организации, которые по закону или по поручению отвечают за программу Copernicus, не несут ответственности
+за использование Copernicus WorldDEM-30.
+
+================================================================================
+Tidewater, https://github.com/dgreenheck/tidewater
+The skies (data/sky-*.jpg) are rendered with it, except the clouds of the rainy one. The fishing rules
+(src/play/fishing-rules.js) are adapted from it.
+================================================================================
+
+MIT License
+
+Copyright (c) 2026 DRG Software Solutions LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+Sounds: sounds/*.mp3
+================================================================================
+
+Cut from recordings by many people: public domain, CC0, CC BY 3.0 and CC BY 4.0. The authors, the sources, the
+licences and what was changed are listed in sounds/authors.txt. Many of the recordings were found through the
+engine Tidewater.
+
+================================================================================
+Bark of the trees: data/bark.jpg
+================================================================================
+
+Bark004 from ambientCG, https://ambientcg.com: public domain, CC0 1.0. Taken from the tree
+generator EZ-Tree, https://github.com/dgreenheck/ez-tree, and made smaller.
+
+================================================================================
+Fonts Alegreya and Alegreya Sans: fonts/*.woff2
+================================================================================
+
+By Juan Pablo del Peral, Huerta Tipografica, https://github.com/huertatipografica. SIL Open Font License 1.1, see
+fonts/OFL.txt. The files come from the packages of https://fontsource.org.
+
+================================================================================
+three.js, https://threejs.org
+================================================================================
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
