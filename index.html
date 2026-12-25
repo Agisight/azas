@@ -28,8 +28,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-vV3QWL7v.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DmXRzNrP.css">
+    <script type="module" crossorigin src="./assets/index-waX-YraT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-5DyNcFrt.css">
   </head>
   <body>
     <canvas id="view" data-label="page.view" aria-label="Озеро Азас, вид глазами игрока"></canvas>
@@ -74,7 +74,7 @@
           id="posture"
           type="button"
           data-label="moves.posture"
-          aria-label="Присесть, сесть или лечь"
+          aria-label="Присесть, лечь, помахать, станцевать"
           aria-expanded="false"
           aria-controls="postures"
         >
@@ -125,6 +125,13 @@
           <button id="resume" type="button"><span></span><kbd>Esc</kbd></button>
         </div>
         <div id="menu">
+          <button id="heroOpen" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7.4" r="3.9" />
+              <path d="M4.6 20.4c.5-4.6 3.4-7 7.4-7s6.9 2.4 7.4 7" />
+            </svg>
+            <span data-text="hero.title">Герой</span><kbd>H</kbd>
+          </button>
           <button id="book" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -188,10 +195,16 @@
             <dd data-text="moves.leap">Прыгнуть</dd>
             <dt><kbd>C</kbd><kbd>X</kbd><kbd>Z</kbd></dt>
             <dd data-text="controls.postures">Красться, сесть, лечь и смотреть на небо</dd>
+            <dt><kbd>1</kbd>…<kbd>6</kbd></dt>
+            <dd data-text="controls.gestures">
+              Помахать, поклониться, хлопать, радоваться, танцевать, танец орла
+            </dd>
             <dt data-text="controls.mouse">Мышь</dt>
             <dd data-text="controls.look">
               С зажатой кнопкой смотреть вокруг. На трекпаде хватит двух пальцев
             </dd>
+            <dt data-text="controls.wheel">Колесо</dt>
+            <dd data-text="controls.wheelDoes">Камера ближе или дальше, вплоть до вида из глаз</dd>
             <dt><kbd>F</kbd></dt>
             <dd data-text="controls.act">Большая кнопка: удочка, костёр, бинокль</dd>
             <dt><kbd>G</kbd><kbd>C</kbd><kbd>R</kbd></dt>
@@ -204,10 +217,10 @@
             </dd>
             <dt data-text="controls.finger">Палец</dt>
             <dd data-text="controls.fingerDoes">Ведите по экрану, чтобы смотреть вокруг</dd>
+            <dt data-text="controls.pinch">Два пальца</dt>
+            <dd data-text="controls.wheelDoes">Камера ближе или дальше, вплоть до вида из глаз</dd>
             <dt data-text="controls.round">Круглые кнопки</dt>
-            <dd data-text="controls.roundDo">
-              Прыгнуть, ускориться, присесть, сесть, лечь и смотреть на небо
-            </dd>
+            <dd data-text="controls.roundDo">Прыгнуть, ускориться, присесть, лечь, помахать, станцевать</dd>
             <dt data-text="controls.buttons">Кнопки</dt>
             <dd data-text="controls.buttonsDo">Появляются справа, когда есть что делать</dd>
           </dl>
@@ -217,6 +230,20 @@
           <span id="fps"></span>
         </footer>
       </div>
+    </section>
+
+    <!-- what the hero looks like, see ui/hero-page.js -->
+    <section id="hero" role="dialog" aria-modal="true" aria-labelledby="heroTitle" hidden>
+      <header>
+        <h2 id="heroTitle" data-text="hero.title">Герой</h2>
+        <button id="heroDone" type="button" data-text="hero.done">Готово</button>
+      </header>
+      <div id="heroTabs" role="tablist"></div>
+      <div id="heroRows"></div>
+      <footer>
+        <button id="heroAny" type="button" data-text="hero.any">Случайный</button>
+        <button id="heroReset" type="button" data-text="hero.reset">Сбросить</button>
+      </footer>
     </section>
 
     <div id="say" role="status"></div>
