@@ -15,7 +15,7 @@ for any use of the Copernicus WorldDEM-30.
 
 ================================================================================
 Tidewater, https://github.com/dgreenheck/tidewater
-The skies (data/sky-*.jpg) are rendered with it, except the clouds of the rainy one. The fishing rules
+The skies (data/sky-*.jpg) are rendered with it, except the clouds of the rainy one and the whole night. The fishing rules
 (src/play/fishing-rules.js) are adapted from it.
 ================================================================================
 
@@ -74,6 +74,13 @@ Fonts Alegreya and Alegreya Sans: fonts/*.woff2
 
 By Juan Pablo del Peral, Huerta Tipografica, https://github.com/huertatipografica. SIL Open Font License 1.1, see
 fonts/OFL.txt. The files come from the packages of https://fontsource.org.
+
+================================================================================
+Font Noto Sans Old Turkic: fonts/noto-sans-old-turkic.woff2
+================================================================================
+
+Copyright 2022 The Noto Project Authors, https://github.com/notofonts/old-turkic. SIL Open Font License 1.1, see
+fonts/OFL-noto-sans-old-turkic.txt. The file comes from the package of https://fontsource.org.
 
 ================================================================================
 three.js, https://threejs.org
