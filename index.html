@@ -28,8 +28,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-Ejqv4DjR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CsosVUZP.css">
+    <script type="module" crossorigin src="./assets/index-BrMMZjJN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bi9FgYel.css">
   </head>
   <body>
     <canvas id="view" data-label="page.view" aria-label="Озеро Азас, вид глазами игрока"></canvas>
@@ -49,16 +49,11 @@
     <button id="minimap" type="button" data-label="map.toLarge" aria-label="Мини-карта, открыть большую">
       <canvas></canvas>
     </button>
-    <button
-      id="stop"
-      type="button"
-      data-label="pause.open"
-      aria-label="Пауза"
-      data-hint="pause.hint"
-      title="Пауза (Esc)"
-    >
+    <button id="stop" type="button" data-label="pause.open" aria-label="Пауза">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" /></svg>
     </button>
+    <!-- the same for those who have keys: a word at the beginning, see ui/pause.js -->
+    <p id="escape"><kbd>Esc</kbd> <span data-text="pause.hint">— пауза</span></p>
     <div id="stick" aria-hidden="true"><i id="knob"></i></div>
     <!-- the first child of each button is its text -->
     <div id="acts">
@@ -212,6 +207,8 @@
             <dd data-text="controls.act">Большая кнопка: удочка, костёр, бинокль</dd>
             <dt><kbd>G</kbd><kbd>C</kbd><kbd>R</kbd></dt>
             <dd data-text="controls.others">Лодка или берег, купание, фото</dd>
+            <dt><kbd>Esc</kbd></dt>
+            <dd data-text="pause.open">Пауза</dd>
           </dl>
           <dl class="fingers">
             <dt data-text="controls.stick">Круг слева</dt>
