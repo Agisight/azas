@@ -20,6 +20,8 @@
 
 Героя видно со спины, а его лицо, фигуру, причёску и одежду можно выбрать на странице «Герой». Там есть повседневная одежда, от джинсов и шорт до пуховика и резиновых сапог, и тувинский наряд: халат тон с поясом кур, шапка бөрт и сапоги идик. Ещё герой умеет поклониться, помахать и станцевать девиг, танец орла тувинских борцов.
 
+А ещё можно играть со своим лицом: выберите селфи, и герой станет похож на вас. Снимок обрабатывается прямо в браузере и остаётся на вашем устройстве.
+
 ![Шесть героев в повседневной одежде](odezhda.jpg)
 
 ![Тувинский наряд: четыре героя в халатах разного цвета, лодка на утреннем озере и танец орла на смотровой горе](naryad.jpg)
@@ -38,6 +40,7 @@
 - **Небо, облака и правила рыбалки:** движок [Tidewater](https://github.com/dgreenheck/tidewater), лицензия MIT.
 - **Графика:** [three.js](https://threejs.org), лицензия MIT.
 - **Герой:** тело, часть одежды и причёски [MakeHuman](https://github.com/makehumancommunity/makehuman), скелет [MPFB](https://github.com/makehumancommunity/mpfb2), движения [Mesh2Motion](https://github.com/scottpetrovic/mesh2motion-app). Авторы отдали их в общественное достояние (CC0). Тувинский наряд и остальная одежда скроены и нарисованы для этой игры.
+- **Поиск лица на селфи:** [MediaPipe](https://github.com/google-ai-edge/mediapipe), The MediaPipe Authors, лицензия [Apache 2.0](data/face/LICENSE.txt).
 - **Шрифты:** Alegreya и Alegreya Sans, Juan Pablo del Peral, [Huerta Tipográfica](https://github.com/huertatipografica), лицензия [OFL 1.1](fonts/OFL.txt). Руны: [Noto Sans Old Turkic](https://github.com/notofonts/old-turkic), The Noto Project Authors, лицензия [OFL 1.1](fonts/OFL-noto-sans-old-turkic.txt).
 - **Кора деревьев:** [ambientCG](https://ambientcg.com), общественное достояние.
 - **Звуки** обрезаны, очищены от шума и выровнены по громкости. Часть записей требует назвать автора:

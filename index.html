@@ -28,8 +28,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-D1ydwQBi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CN_xfnoH.css">
+    <script type="module" crossorigin src="./assets/index-B2-4W-pZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrGoUl5e.css">
   </head>
   <body>
     <canvas id="view" data-label="page.view" aria-label="Озеро Азас, вид глазами игрока"></canvas>
@@ -116,6 +116,15 @@
             <button id="go" type="button" data-text="pause.go">Отправиться сюда</button>
           </div>
         </div>
+        <!-- before the first step, until the hero has the face of the player, see ui/invite.js -->
+        <button id="invite" type="button" hidden>
+          <img class="photo" alt="" />
+          <span>
+            <b data-text="hero.invite.title">Играйте со своим лицом</b>
+            <span data-text="hero.invite.line">Выберите селфи, и герой станет похож на вас</span>
+            <i data-text="hero.invite.act">Попробовать</i>
+          </span>
+        </button>
         <div id="onward">
           <button id="resume" type="button"><span></span><kbd>Esc</kbd></button>
         </div>

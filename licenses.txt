@@ -107,3 +107,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+================================================================================
+MediaPipe, https://github.com/google-ai-edge/mediapipe
+It finds the face on the photo of the player, in the browser: assets/vision_*, data/face/face_landmarker.task
+================================================================================
+
+Copyright The MediaPipe Authors. Licensed under the Apache License, Version 2.0, see data/face/LICENSE.txt. The files are
+those of the package @mediapipe/tasks-vision 0.10.21 and of the model Face Landmarker, version 1, unchanged.
