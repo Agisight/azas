@@ -28,8 +28,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-DxpXkCjE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CWmKjW5U.css">
+    <script type="module" crossorigin src="./assets/index-yD9IXddM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BvetfQ5b.css">
   </head>
   <body>
     <canvas id="view" data-label="page.view" aria-label="Озеро Азас, вид глазами игрока"></canvas>
@@ -126,6 +126,10 @@
           </span>
         </button>
         <div id="onward">
+          <!-- for fingers, on a pause: to the platform with other games -->
+          <a id="leave" href="https://oyuns.world/" target="_top" data-text="pause.leave" hidden
+            >Выйти на Оюн</a
+          >
           <button id="resume" type="button"><span></span><kbd>Esc</kbd></button>
         </div>
         <div id="menu">
@@ -143,6 +147,12 @@
               />
             </svg>
             <span></span><kbd>B</kbd>
+          </button>
+          <button id="gear" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.8 13.4h13.4l-1.6 4.8H5.2zM16.2 13.4V8.2h4.4v4.4h-2.2v7.6M4 21h8" />
+            </svg>
+            <span data-text="shop.gear">Мотор и снасти</span>
           </button>
           <button id="hour" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -213,7 +223,7 @@
             <dt data-text="controls.wheel">Колесо</dt>
             <dd data-text="controls.wheelDoes">Камера ближе или дальше, вплоть до вида из глаз</dd>
             <dt><kbd>F</kbd></dt>
-            <dd data-text="controls.act">Большая кнопка: удочка, костёр, бинокль</dd>
+            <dd data-text="controls.act">Большая кнопка: удочка, костёр, магазин</dd>
             <dt><kbd>G</kbd><kbd>C</kbd><kbd>R</kbd></dt>
             <dd data-text="controls.others">Лодка или берег, купание, фото</dd>
             <dt><kbd>Esc</kbd></dt>
